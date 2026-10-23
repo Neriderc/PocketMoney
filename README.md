@@ -80,7 +80,7 @@ You can contribute in a number of ways.
 
 ## Dev environment
 
-These instructions may may assumptions around your environment, so please let me know if there were other steps you needed to do or if you are unable to set up your dev environment.
+These instructions may make assumptions around your environment, so please let me know if there were other steps you needed to do or if you are unable to set up your dev environment.
 
 ### Clone the repository
 `git clone https://github.com/Neriderc/PocketMoney.git`
