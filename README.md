@@ -78,6 +78,10 @@ You can contribute in a number of ways.
 - If you can't code, feel free to open an issue to request features or report bugs
 - Currently there are no translations to other languages. Maybe you'd like it if there were? Open an issue and let me know if you're willing to translate.
 
+[![AI:R READ](https://img.shields.io/badge/AI-READ-grey?style=flat&logoSize=auto&labelColor=13171f)](https://0rwx.com)
+
+PocketMoney was made with some assistance from AI, mostly around architecture help, answering questions, and some code templating. The AI tool did not have write access to the code and any templates were reviewed, edited, and incorporated by a human. Please respect this level of AI use target by not contributing AI written code to this repository.
+
 ## Dev environment
 
 These instructions may make assumptions around your environment, so please let me know if there were other steps you needed to do or if you are unable to set up your dev environment.
