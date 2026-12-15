@@ -103,8 +103,8 @@ use Symfony\Component\Validator\Constraints as Assert;
         #[Assert\NotBlank(message: "Description cannot be blank")]
         #[Assert\Length(min: 1, max: 255)]
         #[Assert\Regex(
-            pattern: '/^[\p{L}0-9 \'-]+$/u',
-            message: "Name can only contain letters, numbers, spaces, hyphens, and apostrophes"
+            pattern: '/^[\p{L}0-9 \'\(\)\&-]+$/u',
+            message: "Description can only contain letters, numbers, spaces, brackets, hyphens, ampersands, and apostrophes"
         )]
         private ?string $description = null;
 

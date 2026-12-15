@@ -12,6 +12,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
+use Symfony\Component\Validator\Exception\ValidationFailedException;
 
 class AddTransactionController extends AbstractController
 {
@@ -51,6 +52,16 @@ class AddTransactionController extends AbstractController
 
         try {
             $transaction = $this->accountService->addTransactionToAccount($accountId, $data);
+        } catch (ValidationFailedException $e) {
+            $messages = [];
+
+            foreach ($e->getViolations() as $violation) {
+                $messages[] = $violation->getMessage();
+            }
+
+            return new JsonResponse([
+                'detail' => implode(', ', $messages),
+            ], Response::HTTP_BAD_REQUEST);
         } catch (\Exception $e) {
             throw new BadRequestHttpException('Error: ' . $e->getMessage());
         }

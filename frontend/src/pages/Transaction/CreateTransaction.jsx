@@ -17,6 +17,8 @@ export default function CreateTransactionPage() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isFormDirty, setIsFormDirty] = useState(false);
     const { apiFetch, logout } = useAppContext();
+    const [message, setMessage] = useState("");
+    const [messageType, setMessageType] = useState("");
 
     useEffect(() => {
         const isDirty =
@@ -44,15 +46,22 @@ export default function CreateTransactionPage() {
             }),
         })
             .then((response) => {
-                return response.json();
+                if (response.ok) {
+                    return response.json();
+                }
+                
+                return response.json().then((error) => {
+                    throw new Error(error.detail || "Error updating transaction.");
+                });
             })
-            .then((data) => {
+            .then(() => {
                 navigate(
                     `/household/${householdId}/child/${childId}/account/${accountId}`,
                 );
             })
             .catch((error) => {
-                console.error("Error creating transaction:", error);
+                setMessage(error.message);
+                setMessageType("danger");
                 setIsSubmitting(false);
             });
     };
@@ -89,6 +98,16 @@ export default function CreateTransactionPage() {
         <div>
             <NavBar />
             <div className="container mt-5">
+                {message && (
+                    <div
+                        className={`alert alert-${messageType} mt-3`}
+                        role="alert"
+                    >
+                        {message}
+                    </div>
+                )}
+
+                
                 <div
                     className="card shadow-sm border-0"
                     style={{ backgroundColor: "#f8f9fa" }}
