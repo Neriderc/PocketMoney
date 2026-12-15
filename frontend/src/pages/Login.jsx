@@ -14,10 +14,9 @@ export default function Login() {
         setError("");
 
         try {
-            const data = await login({ username, password });
+            await login({ username, password });
             navigate("/dashboard");
         } catch (err) {
-            console.log(err);
             if (err.response && err.response.status === 401) {
                 setError("Invalid username or password.");
             } else {
@@ -31,7 +30,7 @@ export default function Login() {
 
     return (
         <div className="d-flex justify-content-center align-items-center vh-100 bg-light">
-            <div className="card p-4 shadow" style={{ width: "400px" }}>
+            <div className="card p-4 shadow ps-5 pe-5" >
                 <h2 className="card-title text-center mb-4">Login</h2>
                 {error && <div className="alert alert-danger">{error}</div>}
                 <form onSubmit={handleLogin}>

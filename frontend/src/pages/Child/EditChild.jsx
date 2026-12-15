@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import NavBar from "../../components/NavBar.jsx";
 import { useAppContext } from "../../context/AppContext.jsx";
@@ -179,8 +179,7 @@ export default function EditChildPage() {
                     </div>
                 )}
                 <div
-                    className="card shadow-sm border-0 mb-4"
-                    style={{ backgroundColor: "#f8f9fa" }}
+                    className="card shadow-sm border-0 mb-4 bg-light"
                 >
                     <div className="card-body">
                         <button
@@ -220,8 +219,7 @@ export default function EditChildPage() {
                 </div>
 
                 <div
-                    className="card shadow-sm border-0 mb-4"
-                    style={{ backgroundColor: "#f8f9fa" }}
+                    className="card shadow-sm border-0 mb-4 bg-light"
                 >
                     <div className="card-body">
                         <div className="d-flex justify-content-between align-items-center mb-3">
@@ -273,8 +271,7 @@ export default function EditChildPage() {
                 </div>
 
                 <div
-                    className="card shadow-sm border-0 mb-4"
-                    style={{ backgroundColor: "#f8f9fa" }}
+                    className="card shadow-sm border-0 mb-4 bg-light"
                 >
                     <ScheduledTransactionTable />
                 </div>

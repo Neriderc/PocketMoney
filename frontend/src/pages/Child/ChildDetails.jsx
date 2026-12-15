@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useParams, useNavigate, Link } from "react-router-dom";
 import NavBar from "../../components/NavBar.jsx";
 import { getTextColourFromBrightness } from "../../utils/utils.js";
 import { useAppContext } from "../../context/AppContext.jsx";
@@ -10,7 +10,6 @@ export default function ChildPage() {
     const navigate = useNavigate();
     const [child, setChild] = useState(null);
     const [accounts, setAccounts] = useState([]);
-    const [wishlist, setWishlist] = useState([]);
     const [savingsGoal, setSavingsGoal] = useState(null);
     const [savingsGoalLink, setSavingsGoalLink] = useState(null);
     const [cantBuyBeforeDate, setCantBuyBeforeDate] = useState(null);
@@ -48,7 +47,6 @@ export default function ChildPage() {
             .then((response) => response.json())
             .then((data) => {
                 if (data.member && Array.isArray(data.member)) {
-                    setWishlist(data.member[0]);
                     if (data.member[0].cantBuyBeforeDate) {
                         setCantBuyBeforeDate(
                             new Date(
@@ -103,11 +101,9 @@ export default function ChildPage() {
         0,
     );
 
-    const handleAccountClick = (childId, fullAccountId) => {
+    const getAccountLink = (childId, fullAccountId) => {
         const accountId = fullAccountId.split("/").pop();
-        navigate(
-            `/household/${householdId}/child/${childId}/account/${accountId}`,
-        );
+        return `/household/${householdId}/child/${childId}/account/${accountId}`;
     };
 
     const handleBackToDashboard = () => {
@@ -133,8 +129,7 @@ export default function ChildPage() {
             <NavBar />
             <div className="container mt-5">
                 <div
-                    className="card shadow-sm border-0 mb-4 "
-                    style={{ backgroundColor: "#f8f9fa" }}
+                    className="card shadow-sm border-0 mb-4 bg-light"
                 >
                     <div className="card-body">
                         <div className="d-flex justify-content-between align-items-center mb-3">
@@ -163,8 +158,7 @@ export default function ChildPage() {
                     </div>
                 </div>
                 <div
-                    className="card shadow-sm border-0 mb-4 "
-                    style={{ backgroundColor: "#f8f9fa" }}
+                    className="card shadow-sm border-0 mb-4 bg-light"
                 >
                     <div className="card-body">
                         <div className="d-flex justify-content-between align-items-center mb-3">
@@ -185,7 +179,7 @@ export default function ChildPage() {
                             </a>
                         </p>
                         <p className="card-text text-secondary">
-                            Can't buy before:{" "}
+                            Can&apos;t buy before:{" "}
                             <strong className="text-dark">
                                 {cantBuyBeforeDate}
                             </strong>
@@ -193,8 +187,7 @@ export default function ChildPage() {
                     </div>
                 </div>
                 <div
-                    className="card shadow-sm border-0 mb-4 "
-                    style={{ backgroundColor: "#f8f9fa" }}
+                    className="card shadow-sm border-0 mb-4 bg-light"
                 >
                     <div className="card-body">
                         <div className="mt-3">
@@ -214,22 +207,23 @@ export default function ChildPage() {
                                                 key={account["@id"]}
                                                 className="mb-2 d-flex justify-content-between align-items-center"
                                                 style={{
-                                                    cursor: "pointer",
                                                     border: "1px solid #ddd",
-                                                    padding: "10px",
                                                     borderRadius: "5px",
                                                     backgroundColor:
                                                         backgroundColor,
-                                                    color: textColor,
                                                 }}
-                                                onClick={() =>
-                                                    handleAccountClick(
-                                                        child.id,
-                                                        account["@id"],
-                                                    )
-                                                }
+                                                
                                             >
-                                                <div className="d-flex align-items-center">
+                                                <Link
+                                                    className="d-flex align-items-center flex-grow-1"
+                                                    style={{
+                                                        color: textColor,
+                                                        textDecoration: 'none',
+                                                        padding: "10px",
+                                                        width: '100%'
+                                                    }}
+                                                    to={getAccountLink(child.id, account["@id"])}
+                                                >
                                                     {account.icon && (
                                                         <i
                                                             className={`bi ${account.icon} me-2`}
@@ -242,7 +236,7 @@ export default function ChildPage() {
                                                             2,
                                                         ) ?? "N/A"}
                                                     </span>
-                                                </div>
+                                                </Link>
                                                 <button
                                                     onClick={(e) => {
                                                         e.stopPropagation();
@@ -253,7 +247,7 @@ export default function ChildPage() {
                                                                 .pop(),
                                                         );
                                                     }}
-                                                    className="btn btn-success btn-sm"
+                                                    className="btn btn-success btn-sm flex-shrink-0 m-2"
                                                 >
                                                     + Add Transaction
                                                 </button>
@@ -270,8 +264,7 @@ export default function ChildPage() {
                     </div>
                 </div>
                 <div
-                    className="card shadow-sm border-0 mb-4 "
-                    style={{ backgroundColor: "#f8f9fa" }}
+                    className="card shadow-sm border-0 mb-4 bg-light"
                 >
                     <WishlistItemTable />
                 </div>

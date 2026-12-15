@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import NavBar from "../../components/NavBar.jsx";
 import { getTextColourFromBrightness } from "../../utils/utils.js";
@@ -76,8 +76,7 @@ export default function AccountTransactionsPage() {
             <NavBar />
             <div className="container mt-5">
                 <div
-                    className="card shadow-sm border-0"
-                    style={{ backgroundColor: "#f8f9fa" }}
+                    className="card shadow-sm border-0 bg-light"
                 >
                     <div className="card-body">
                         <div className="d-flex justify-content-between align-items-center mb-3">
@@ -165,10 +164,7 @@ export default function AccountTransactionsPage() {
                         </div>
 
                         <div className="mt-3">
-                            <table
-                                className="table table-striped"
-                                style={{ tableLayout: "fixed", width: "100%" }}
-                            >
+                            <table className="table table-striped w-100">
                                 <thead>
                                     <tr>
                                         <th style={{ width: "120px" }}>Date</th>

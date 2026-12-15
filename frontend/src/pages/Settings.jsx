@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from "react";
+
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAppContext } from "../context/AppContext";
 import NavBar from "../components/NavBar";
@@ -37,7 +38,6 @@ export default function SettingsPage() {
                 );
         }
 
-        // Set default household from user context
         if (user?.defaultHousehold) {
             setDefaultHousehold(user.defaultHousehold.id);
         }
@@ -86,11 +86,7 @@ export default function SettingsPage() {
                     </div>
                 )}
 
-                {/* Default Household Section */}
-                <div
-                    className="card shadow-sm border-0 mb-4"
-                    style={{ backgroundColor: "#f8f9fa" }}
-                >
+                <div className="card shadow-sm border-0 mb-4 bg-light">
                     <div className="card-body">
                         <button
                             onClick={handleBackToDashboard}
@@ -134,11 +130,7 @@ export default function SettingsPage() {
                     </div>
                 </div>
 
-                {/* Households Section */}
-                <div
-                    className="card shadow-sm border-0 mb-4"
-                    style={{ backgroundColor: "#f8f9fa" }}
-                >
+                <div className="card shadow-sm border-0 mb-4 bg-light">
                     <div className="card-body">
                         <div className="d-flex justify-content-between align-items-center mb-3">
                             <h3 className="card-title text-primary">
@@ -175,12 +167,8 @@ export default function SettingsPage() {
                     </div>
                 </div>
 
-                {/* Users Section */}
                 {isAdmin() && (
-                    <div
-                        className="card shadow-sm border-0 mb-4"
-                        style={{ backgroundColor: "#f8f9fa" }}
-                    >
+                    <div className="card shadow-sm border-0 mb-4 bg-light">
                         <div className="card-body">
                             <div className="d-flex justify-content-between align-items-center mb-3">
                                 <h3 className="card-title text-primary">

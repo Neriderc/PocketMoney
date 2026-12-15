@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import NavBar from "../../components/NavBar.jsx";
 import Select from "react-select";
 import { CirclePicker } from "react-color";
 import { useAppContext } from "../../context/AppContext.jsx";
+import bootstrapIcons from "../../assets/bootstrap-icons.json";
 
 const pickerColours = [
     "#ffffff",
@@ -33,32 +34,14 @@ export default function AccountCreatePage() {
     const [icon, setIcon] = useState("");
     const [color, setColor] = useState("#FFFFFF");
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const [isFormDirty, setIsFormDirty] = useState(false);
-    const [iconOptions, setIconOptions] = useState([]);
-    const { apiFetch, logout } = useAppContext();
-
-    useEffect(() => {
-        const isDirty = name !== "" || icon !== "" || color !== "#000000";
-        setIsFormDirty(isDirty);
-
-        fetch("/bootstrap-icons.json")
-            .then((response) => {
-                if (!response.ok) {
-                    throw new Error("Network response was not ok");
-                }
-                return response.json();
-            })
-            .then((data) => {
-                const iconArray = Object.keys(data).map((key) => ({
-                    value: key,
-                    label: data[key],
-                }));
-                setIconOptions(iconArray);
-            })
-            .catch((error) =>
-                console.error("Error fetching icon options:", error),
-            );
-    }, [name, icon, color]);
+    const { apiFetch } = useAppContext();
+    const isFormDirty = name !== "" || icon !== "" || color !== "#FFFFFF";
+    const [iconOptions] = useState(() =>
+        Object.entries(bootstrapIcons).map(([key, label]) => ({
+            value: key,
+            label,
+        })),
+    );
 
     const handleSubmit = (event) => {
         event.preventDefault();
@@ -106,8 +89,7 @@ export default function AccountCreatePage() {
             <NavBar />
             <div className="container mt-5">
                 <div
-                    className="card shadow-sm border-0"
-                    style={{ backgroundColor: "#f8f9fa" }}
+                    className="card shadow-sm border-0 bg-light"
                 >
                     <div className="card-body">
                         <div className="d-flex justify-content-between align-items-center mb-3">
