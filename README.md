@@ -115,16 +115,35 @@ Now create the compose.yaml file:
 services:
   pocketmoney:
     image: pocketmoney:dev
+    container_name: pocketmoney-dev
     ports:
       - "8000:80"
     volumes:
       - ./data/db:/var/www/backend/var/db
     environment:
-      APP_ENV: dev
+      APP_ENV: test
       APP_DEBUG: 1
       DATABASE_URL: sqlite:///%kernel.project_dir%/var/db/data.db
       DEFAULT_USERNAME: admin
       DEFAULT_PASSWORD: changeme
 ```
 
+Start it:
+
+`docker compose up -d`
+
 Then access it at http://localhost:8000
+
+### Run tests/checks
+
+To run tests, first enter the container:
+
+`sudo podman exec -it pocketmoney-dev bash`
+
+Run phpstan (from the backend directory) with:
+
+`vendor/bin/phpstan analyse ./src --level=3 --memory-limit=2G`
+
+Run the unit tests by running PHPUnit (looks for "tests" folder by default):
+
+`vendor/bin/phpunit `

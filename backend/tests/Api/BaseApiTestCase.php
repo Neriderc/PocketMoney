@@ -18,6 +18,7 @@ abstract class BaseApiTestCase extends ApiTestCase
     protected string $authToken;
     protected string $adminAuthToken;
     protected $referenceRepository;
+    protected static ?bool $alwaysBootKernel = false;
 
     protected function setUp(): void
     {
