@@ -126,7 +126,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 
         public function getAmount(): ?float
         {
-            return $this->amount;
+            return $this->amount !== null ? round((float) $this->amount, 2) : null;
         }
 
         public function setAmount(float $amount): static
