@@ -85,7 +85,7 @@ export default function WishlistItemTable() {
                                         </td>
                                         <td>{item.description}</td>
                                         <td className="d-none d-md-table-cell">
-                                            ${item.amount.toFixed(2)}
+                                            ${item.amount?.toFixed(2)}
                                         </td>
                                         <td className="d-none d-md-table-cell">
                                             {item.priority}

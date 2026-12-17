@@ -9,13 +9,13 @@ export default function CreateWishlistItemPage() {
     const [description, setDescription] = useState("");
     const [amount, setAmount] = useState("");
     const [priority, setPriority] = useState("1");
-
+    const [url, setUrl] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isFormDirty, setIsFormDirty] = useState(false);
     const { apiFetch } = useAppContext();
 
     useEffect(() => {
-        const isDirty = amount !== "" || description !== "" || priority !== "";
+        const isDirty = amount !== "" || description !== "" || priority !== "" || url !== "";;
         setIsFormDirty(isDirty);
     }, [amount, description, priority]);
 
@@ -31,6 +31,7 @@ export default function CreateWishlistItemPage() {
                 amount: parseFloat(amount),
                 priority: parseFloat(priority),
                 description: description,
+                url: url.trim() || null,
             }),
         })
             .then((response) => {
@@ -105,7 +106,18 @@ export default function CreateWishlistItemPage() {
                                     id="amount"
                                     value={amount}
                                     onChange={(e) => setAmount(e.target.value)}
-                                    required
+                                />
+                            </div>
+                            <div className="mb-3">
+                                <label htmlFor="url" className="form-label">
+                                    Website link
+                                </label>
+                                <input
+                                    type="url"
+                                    className="form-control"
+                                    id="url"
+                                    value={url}
+                                    onChange={(e) => setUrl(e.target.value)}
                                 />
                             </div>
                             <div className="mb-3">

@@ -10,6 +10,7 @@ export default function EditWishlistItemPage() {
     const [newDescription, setNewDescription] = useState("");
     const [newAmount, setNewAmount] = useState("");
     const [newPriority, setNewPriority] = useState("");
+    const [newUrl, setNewUrl] = useState("");
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [message, setMessage] = useState("");
     const [messageType, setMessageType] = useState("");
@@ -22,6 +23,7 @@ export default function EditWishlistItemPage() {
                 setWishlistItem(data);
                 setNewDescription(data.description);
                 setNewAmount(data.amount);
+                setNewUrl(data.url || "");
                 setNewPriority(data.priority || "");
             })
             .catch((error) =>
@@ -33,6 +35,7 @@ export default function EditWishlistItemPage() {
         const payload = {
             description: newDescription,
             amount: parseFloat(newAmount),
+            url: newUrl.trim() || null,
             priority: parseFloat(newPriority),
         };
 
@@ -137,6 +140,15 @@ export default function EditWishlistItemPage() {
                                 onChange={(e) => setNewAmount(e.target.value)}
                             />
                         </div>
+                        <div className="form-group">
+                        <label>Website link</label>
+                        <input
+                            type="url"
+                            className="form-control"
+                            value={newUrl}
+                            onChange={(e) => setNewUrl(e.target.value)}
+                        />
+                    </div>
                         <div className="form-group">
                             <label>Priority</label>
                             <input

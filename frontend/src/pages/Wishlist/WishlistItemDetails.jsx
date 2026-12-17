@@ -101,6 +101,18 @@ export default function WishlistItemDetailsPage() {
                                 <strong>Amount:</strong> $
                                 {wishlistItem.amount?.toFixed(2)}
                             </div>
+                            {wishlistItem.url && (
+                                <div className="mb-3">
+                                    <strong>Website:</strong>{" "}
+                                    <a
+                                        href={wishlistItem.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        Go to item
+                                    </a>
+                                </div>
+                            )}
                             <div className="mb-3">
                                 <strong>Priority:</strong>{" "}
                                 {wishlistItem.priority}
