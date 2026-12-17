@@ -8,7 +8,7 @@ export default function CreateWishlistItemPage() {
     const navigate = useNavigate();
     const [description, setDescription] = useState("");
     const [amount, setAmount] = useState("");
-    const [priority, setPriority] = useState("");
+    const [priority, setPriority] = useState("1");
 
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isFormDirty, setIsFormDirty] = useState(false);
