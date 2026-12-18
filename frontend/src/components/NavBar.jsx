@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAppContext } from "../context/AppContext";
 
@@ -10,34 +10,26 @@ export default function NavBar() {
 
     useEffect(() => {
         const fetchHouseholds = async () => {
-            try {
-                const response = await apiFetch("households", {
-                    method: "GET",
-                });
-                const data = await response.json();
-                if (data.member && Array.isArray(data.member)) {
-                    setHouseholds(data.member);
+            const response = await apiFetch("households", {
+                method: "GET",
+            });
+            const data = await response.json();
+            if (data.member && Array.isArray(data.member)) {
+                setHouseholds(data.member);
 
-                    if (
-                        !activeHousehold ||
-                        !data.member.some((h) => h.id === activeHousehold.id)
-                    ) {
-                        const newActiveHousehold =
-                            user?.defaultHousehold || data.member[0];
-                        setActiveHousehold(newActiveHousehold);
-                    }
+                if (
+                    !activeHousehold ||
+                    !data.member.some((h) => h.id === activeHousehold.id)
+                ) {
+                    const newActiveHousehold =
+                        user?.defaultHousehold || data.member[0];
+                    setActiveHousehold(newActiveHousehold);
                 }
-            } catch (error) {
-                console.error("Error fetching households:", error);
             }
         };
 
         fetchHouseholds();
     }, [activeHousehold, user]);
-
-    const handleLogoClick = () => {
-        navigate("/dashboard");
-    };
 
     const handleSettingsClick = () => {
         navigate("/settings");
@@ -54,16 +46,13 @@ export default function NavBar() {
         <nav className="navbar navbar-expand-md navbar-dark bg-dark">
             <div className="container-fluid">
                 {/* Logo */}
-                <span
+                <a
                     className="navbar-brand fs-3 d-flex align-items-center brand-title"
-                    style={{
-                        cursor: "pointer",
-                    }}
-                    onClick={handleLogoClick}
+                    href="/dashboard"
                 >
                     <i className="bi bi-piggy-bank me-2"></i>
                     Pocket Money Tracker
-                </span>
+                </a>
 
                 {/* Toggler */}
                 <button

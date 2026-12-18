@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import NavBar from "../../components/NavBar.jsx";
 import { useAppContext } from "../../context/AppContext.jsx";
@@ -8,14 +8,14 @@ export default function CreateWishlistItemPage() {
     const navigate = useNavigate();
     const [description, setDescription] = useState("");
     const [amount, setAmount] = useState("");
-    const [priority, setPriority] = useState("");
-
+    const [priority, setPriority] = useState("1");
+    const [url, setUrl] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isFormDirty, setIsFormDirty] = useState(false);
     const { apiFetch } = useAppContext();
 
     useEffect(() => {
-        const isDirty = amount !== "" || description !== "" || priority !== "";
+        const isDirty = amount !== "" || description !== "" || priority !== "" || url !== "";;
         setIsFormDirty(isDirty);
     }, [amount, description, priority]);
 
@@ -31,6 +31,7 @@ export default function CreateWishlistItemPage() {
                 amount: parseFloat(amount),
                 priority: parseFloat(priority),
                 description: description,
+                url: url.trim() || null,
             }),
         })
             .then((response) => {
@@ -62,8 +63,7 @@ export default function CreateWishlistItemPage() {
             <NavBar />
             <div className="container mt-5">
                 <div
-                    className="card shadow-sm border-0"
-                    style={{ backgroundColor: "#f8f9fa" }}
+                    className="card shadow-sm border-0 bg-light"
                 >
                     <div className="card-body">
                         <div className="d-flex justify-content-between align-items-center mb-3">
@@ -106,7 +106,18 @@ export default function CreateWishlistItemPage() {
                                     id="amount"
                                     value={amount}
                                     onChange={(e) => setAmount(e.target.value)}
-                                    required
+                                />
+                            </div>
+                            <div className="mb-3">
+                                <label htmlFor="url" className="form-label">
+                                    Website link
+                                </label>
+                                <input
+                                    type="url"
+                                    className="form-control"
+                                    id="url"
+                                    value={url}
+                                    onChange={(e) => setUrl(e.target.value)}
                                 />
                             </div>
                             <div className="mb-3">

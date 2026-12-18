@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import NavBar from "../../components/NavBar.jsx";
 import { useAppContext } from "../../context/AppContext.jsx";
@@ -10,6 +10,7 @@ export default function EditWishlistItemPage() {
     const [newDescription, setNewDescription] = useState("");
     const [newAmount, setNewAmount] = useState("");
     const [newPriority, setNewPriority] = useState("");
+    const [newUrl, setNewUrl] = useState("");
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [message, setMessage] = useState("");
     const [messageType, setMessageType] = useState("");
@@ -22,6 +23,7 @@ export default function EditWishlistItemPage() {
                 setWishlistItem(data);
                 setNewDescription(data.description);
                 setNewAmount(data.amount);
+                setNewUrl(data.url || "");
                 setNewPriority(data.priority || "");
             })
             .catch((error) =>
@@ -33,6 +35,7 @@ export default function EditWishlistItemPage() {
         const payload = {
             description: newDescription,
             amount: parseFloat(newAmount),
+            url: newUrl.trim() || null,
             priority: parseFloat(newPriority),
         };
 
@@ -101,8 +104,7 @@ export default function EditWishlistItemPage() {
                 )}
 
                 <div
-                    className="card shadow-sm border-0 mb-4"
-                    style={{ backgroundColor: "#f8f9fa" }}
+                    className="card shadow-sm border-0 mb-4 bg-light"
                 >
                     <div className="card-body">
                         <button
@@ -138,6 +140,15 @@ export default function EditWishlistItemPage() {
                                 onChange={(e) => setNewAmount(e.target.value)}
                             />
                         </div>
+                        <div className="form-group">
+                        <label>Website link</label>
+                        <input
+                            type="url"
+                            className="form-control"
+                            value={newUrl}
+                            onChange={(e) => setNewUrl(e.target.value)}
+                        />
+                    </div>
                         <div className="form-group">
                             <label>Priority</label>
                             <input

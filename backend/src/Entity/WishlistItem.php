@@ -94,6 +94,10 @@ use Symfony\Component\Serializer\Annotation\Groups;
     #[ORM\JoinColumn(nullable: false)]
     private ?Wishlist $wishlist = null;
 
+    #[ORM\Column(length: 2048, nullable: true)]
+    #[Groups(['wishlist_item:details', 'wishlist_item:update'])]
+    private ?string $url = null;
+
     public function __construct()
     {
         $this->createdAt = new DateTimeImmutable();
@@ -173,6 +177,18 @@ use Symfony\Component\Serializer\Annotation\Groups;
     public function setWishlist(?Wishlist $wishlist): static
     {
         $this->wishlist = $wishlist;
+
+        return $this;
+    }
+
+    public function getUrl(): ?string
+    {
+        return $this->url;
+    }
+
+    public function setUrl(?string $url): static
+    {
+        $this->url = $url;
 
         return $this;
     }

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import NavBar from "../../components/NavBar.jsx";
 import { useAppContext } from "../../context/AppContext.jsx";
@@ -72,8 +72,7 @@ export default function WishlistItemDetailsPage() {
             <NavBar />
             <div className="container mt-5">
                 <div
-                    className="card shadow-sm border-0"
-                    style={{ backgroundColor: "#f8f9fa" }}
+                    className="card shadow-sm border-0 bg-light"
                 >
                     <div className="card-body">
                         <div className="d-flex justify-content-between align-items-center mb-3">
@@ -102,6 +101,18 @@ export default function WishlistItemDetailsPage() {
                                 <strong>Amount:</strong> $
                                 {wishlistItem.amount?.toFixed(2)}
                             </div>
+                            {wishlistItem.url && (
+                                <div className="mb-3">
+                                    <strong>Website:</strong>{" "}
+                                    <a
+                                        href={wishlistItem.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        Go to item
+                                    </a>
+                                </div>
+                            )}
                             <div className="mb-3">
                                 <strong>Priority:</strong>{" "}
                                 {wishlistItem.priority}

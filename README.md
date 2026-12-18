@@ -1,5 +1,5 @@
 # PocketMoney
-PocketMoney is a self-hosted website for managing your kids (or your own) pocket money. You can create children, add accounts to each child (E.g. Spending, Saving, and Charity) and have money automatically allocated to their accounts. Responsive to mobile and desktop resolutions.
+PocketMoney is a self-hosted website for managing your kids (or your own) pocket money. You can create children, add accounts for each child (E.g. Spending, Saving, and Charity) and have money automatically allocated to their accounts. Responsive to mobile and desktop resolutions.
 
 ![screen shots showing the application. The first with two children listed as Fred and Mary. Fred has one account "Spending" with $-11.01 in it, Mary has three accounts. Spending has $12 in it and Savings and Charity have $0. The second screen shot shows a "Spending" account, with a balance of $-11.01, created and last updated dates, a "Back to child" button, an "Edit account" button an "Add transation" button, and a list of transactions currently showing one transaction of $-11.01 to buy a pony](screenshot.png)
 
@@ -9,7 +9,7 @@ PocketMoney is provided via a docker image. It is presumed you run your own reve
 
 - Download the [compose.yaml](compose.yaml) 
 - Update the default username and password - you can remove this line after the first startup
-- Set the ports to [your port]:80, where [your port] is whatever port you wish to access PocketMoney on, leave the second number as 80
+- Set the ports to [your port]:80, where [your port] is whatever port you wish to access PocketMoney on, leave the second number as 80. Remove this if it's not needed (e.g. accessing via reverse proxy)
 - Set your base domain (or [server ip[]:[port] / localhost:[port] if accessing locally)
 - Start the container with `docker compose up -d`
 - Go to your domain to access PocketMoney
@@ -74,9 +74,13 @@ You can also add new users, and grant them access to one or more households. For
 ## Contribute
 
 You can contribute in a number of ways.
-- Code contributions are welcome
+- Code contributions are welcome. Please read AI notice below.
 - If you can't code, feel free to open an issue to request features or report bugs
 - Currently there are no translations to other languages. Maybe you'd like it if there were? Open an issue and let me know if you're willing to translate.
+
+[![AI:R READ](https://img.shields.io/badge/AI-READ-grey?style=flat&logoSize=auto&labelColor=13171f)](https://0rwx.com)
+
+PocketMoney was made with some assistance from AI, mostly around architecture help, answering questions, and some code templating. The AI tool did not have write access to the code and any templates were reviewed, edited, and incorporated by a human. Please respect this level of AI use target by not contributing AI written code to this repository.
 
 ## Dev environment
 
@@ -102,7 +106,7 @@ And build the frontend:
 Ensure you are in the root of the repository then run:
 `docker build --build-arg APP_ENV=dev -t pocketmoney:dev .`
 
-The APP_ENV part is important as without it you won't get the dev tools needed to run in dev mode with debug enabled in the next step.
+The APP_ENV part is important as without it you won't get the tools needed to run in test mode with debug enabled in the next step.
 
 ### Start container
 
@@ -111,16 +115,35 @@ Now create the compose.yaml file:
 services:
   pocketmoney:
     image: pocketmoney:dev
+    container_name: pocketmoney-dev
     ports:
       - "8000:80"
     volumes:
       - ./data/db:/var/www/backend/var/db
     environment:
-      APP_ENV: dev
+      APP_ENV: test
       APP_DEBUG: 1
       DATABASE_URL: sqlite:///%kernel.project_dir%/var/db/data.db
       DEFAULT_USERNAME: admin
       DEFAULT_PASSWORD: changeme
 ```
 
+Start it:
+
+`docker compose up -d`
+
 Then access it at http://localhost:8000
+
+### Run tests/checks
+
+To run tests, first enter the container:
+
+`docker exec -it pocketmoney-dev bash`
+
+Run phpstan code analysis (from the backend directory) with:
+
+`vendor/bin/phpstan analyse ./src --level=3 --memory-limit=2G`
+
+Run the unit tests by running PHPUnit (looks for "tests" folder by default):
+
+`vendor/bin/phpunit`

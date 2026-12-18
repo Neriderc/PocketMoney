@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import NavBar from "../../components/NavBar.jsx";
 import Select from "react-select";
@@ -110,8 +110,7 @@ export default function CreateScheduledTransactionPage() {
                     </div>
                 )}
                 <div
-                    className="card shadow-sm border-0"
-                    style={{ backgroundColor: "#f8f9fa" }}
+                    className="card shadow-sm border-0 bg-light"
                 >
                     <div className="card-body">
                         <div className="d-flex justify-content-between align-items-center mb-3">

@@ -1,9 +1,11 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import NavBar from "../../components/NavBar.jsx";
 import Select from "react-select";
 import { CirclePicker } from "react-color";
 import { useAppContext } from "../../context/AppContext.jsx";
+import bootstrapIcons from "../../assets/bootstrap-icons.json";
+
 const pickerColours = [
     "#ffffff",
     "#eb9694",
@@ -35,9 +37,13 @@ export default function EditAccountPage() {
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [message, setMessage] = useState("");
     const [messageType, setMessageType] = useState("");
-    const [iconOptions, setIconOptions] = useState([]);
-    const { apiFetch, logout } = useAppContext();
-
+    const { apiFetch } = useAppContext();
+    const [iconOptions] = useState(() =>
+        Object.entries(bootstrapIcons).map(([key, label]) => ({
+            value: key,
+            label,
+        })),
+    );
     useEffect(() => {
         apiFetch(`children/${childId}/accounts/${accountId}`, {
             method: "GET",
@@ -53,25 +59,6 @@ export default function EditAccountPage() {
             })
             .catch((error) =>
                 console.error("Error fetching account data:", error),
-            );
-
-        fetch("/bootstrap-icons.json")
-            .then((response) => {
-                if (!response.ok) {
-                    throw new Error("Network response was not ok");
-                }
-                return response.json();
-            })
-            .then((data) => {
-                // Transform the object into an array of { value, label }
-                const iconArray = Object.keys(data).map((key) => ({
-                    value: key,
-                    label: data[key],
-                }));
-                setIconOptions(iconArray);
-            })
-            .catch((error) =>
-                console.error("Error fetching icon options:", error),
             );
     }, [accountId, navigate]);
 
@@ -167,8 +154,7 @@ export default function EditAccountPage() {
                     </div>
                 )}
                 <div
-                    className="card shadow-sm border-0 mb-4"
-                    style={{ backgroundColor: "#f8f9fa" }}
+                    className="card shadow-sm border-0 mb-4 bg-light"
                 >
                     <div className="card-body">
                         <button

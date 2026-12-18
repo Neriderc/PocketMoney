@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Select from "react-select";
 import { useParams, useNavigate } from "react-router-dom";
 import NavBar from "../../components/NavBar.jsx";
@@ -9,7 +9,11 @@ export default function EditSavingGoalPage() {
     const navigate = useNavigate();
     const [wishlist, setWishlist] = useState(null);
     const [wishlistItems, setWishlistItems] = useState([]);
-    const [newCantBuyBeforeDate, setNewCantBuyBeforeDate] = useState("");
+    const [newCantBuyBeforeDate, setNewCantBuyBeforeDate] = useState(() => {
+        const date = new Date();
+        date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
+        return date.toISOString().split("T")[0];
+    });
     const [newSavingsGoal, setNewSavingsGoal] = useState("");
     const [message, setMessage] = useState("");
     const [messageType, setMessageType] = useState("");
@@ -22,11 +26,8 @@ export default function EditSavingGoalPage() {
                 if (data.member && Array.isArray(data.member)) {
                     setWishlist(data.member[0]);
                     if (data.member[0].cantBuyBeforeDate) {
-                        setNewCantBuyBeforeDate(
-                            data.member[0].cantBuyBeforeDate.slice(0, 10),
-                        );
-                    } else {
-                        setNewCantBuyBeforeDate("");
+                        let buyDate = data.member[0].cantBuyBeforeDate.slice(0, 10) > newCantBuyBeforeDate ? data.member[0].cantBuyBeforeDate.slice(0, 10) : newCantBuyBeforeDate;
+                        setNewCantBuyBeforeDate(buyDate);
                     }
                     if (data.member[0].currentlySavingFor) {
                         setNewSavingsGoal(data.member[0].currentlySavingFor);
@@ -110,8 +111,7 @@ export default function EditSavingGoalPage() {
                 )}
 
                 <div
-                    className="card shadow-sm border-0 mb-4"
-                    style={{ backgroundColor: "#f8f9fa" }}
+                    className="card shadow-sm border-0 mb-4 bg-light"
                 >
                     <div className="card-body">
                         <button

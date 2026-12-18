@@ -21,6 +21,7 @@ class WishlistItemService
         $wishlistItem->setDescription($data["description"]);
         $wishlistItem->setPriority($data["priority"]);
         $wishlistItem->setWishlist($wishlist);
+        $wishlistItem->setUrl($data["url"] ?? null);
         $wishlist->addWishlistItem($wishlistItem);
 
         $this->entityManager->persist($wishlistItem);

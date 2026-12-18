@@ -13,12 +13,20 @@ use Doctrine\ORM\EntityManagerInterface;
 use Error;
 use InvalidArgumentException;
 
+use Symfony\Component\Validator\Validator\ValidatorInterface;
+use Symfony\Component\Validator\Exception\ValidationFailedException;
+
 class TransactionService
 {
     private EntityManagerInterface $entityManager;
-    public function __construct(EntityManagerInterface $entityManager)
-    {
+    private ValidatorInterface $validator;
+
+    public function __construct(
+        EntityManagerInterface $entityManager,
+        ValidatorInterface $validator
+    ) {
         $this->entityManager = $entityManager;
+        $this->validator = $validator;
     }
 
     public function createTransaction(Account $account, array $data): Transaction
@@ -29,11 +37,16 @@ class TransactionService
         $transaction->setComment($data["comment"]);
         $transactionDate = DateTimeImmutable::createFromFormat('Y-m-d', $data["transactionDate"]);
         if (!$transactionDate) {
-            throw new InvalidArgumentException("Invalid date format for nextExecutionDate.");
+            throw new InvalidArgumentException("Invalid date format for transactionDate.");
         }
         $transaction->setTransactionDate($transactionDate);
         $transaction->setAccount($account);
         $account->addTransaction($transaction);
+        $errors = $this->validator->validate($transaction);
+
+        if (count($errors) > 0) {
+            throw new ValidationFailedException($transaction, $errors);
+        }
 
         $this->entityManager->persist($transaction);
         $this->entityManager->persist($account);

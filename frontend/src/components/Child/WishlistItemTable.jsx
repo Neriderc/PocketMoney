@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAppContext } from "../../context/AppContext.jsx";
 
@@ -44,8 +44,7 @@ export default function WishlistItemTable() {
 
     return (
         <div
-            className="card shadow-sm border-0 mb-4"
-            style={{ backgroundColor: "#f8f9fa" }}
+            className="card shadow-sm border-0 mb-4 bg-light"
         >
             <div className="card-body">
                 <div className="d-flex justify-content-between align-items-center mb-3">
@@ -86,7 +85,7 @@ export default function WishlistItemTable() {
                                         </td>
                                         <td>{item.description}</td>
                                         <td className="d-none d-md-table-cell">
-                                            ${item.amount.toFixed(2)}
+                                            ${item.amount?.toFixed(2)}
                                         </td>
                                         <td className="d-none d-md-table-cell">
                                             {item.priority}
