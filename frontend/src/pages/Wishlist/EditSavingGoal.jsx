@@ -9,24 +9,26 @@ export default function EditSavingGoalPage() {
     const navigate = useNavigate();
     const [wishlist, setWishlist] = useState(null);
     const [wishlistItems, setWishlistItems] = useState([]);
-    const [newCantBuyBeforeDate, setNewCantBuyBeforeDate] = useState("");
+    const [newCantBuyBeforeDate, setNewCantBuyBeforeDate] = useState(() => {
+        const date = new Date();
+        date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
+        return date.toISOString().split("T")[0];
+    });
     const [newSavingsGoal, setNewSavingsGoal] = useState("");
     const [message, setMessage] = useState("");
     const [messageType, setMessageType] = useState("");
     const { apiFetch } = useAppContext();
 
     useEffect(() => {
+        console.log(newCantBuyBeforeDate)
         apiFetch(`children/${childId}/wishlists`)
             .then((response) => response.json())
             .then((data) => {
                 if (data.member && Array.isArray(data.member)) {
                     setWishlist(data.member[0]);
                     if (data.member[0].cantBuyBeforeDate) {
-                        setNewCantBuyBeforeDate(
-                            data.member[0].cantBuyBeforeDate.slice(0, 10),
-                        );
-                    } else {
-                        setNewCantBuyBeforeDate("");
+                        let buyDate = data.member[0].cantBuyBeforeDate.slice(0, 10) > newCantBuyBeforeDate ? data.member[0].cantBuyBeforeDate.slice(0, 10) : newCantBuyBeforeDate;
+                        setNewCantBuyBeforeDate(buyDate);
                     }
                     if (data.member[0].currentlySavingFor) {
                         setNewSavingsGoal(data.member[0].currentlySavingFor);
