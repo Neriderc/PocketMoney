@@ -20,7 +20,6 @@ export default function EditSavingGoalPage() {
     const { apiFetch } = useAppContext();
 
     useEffect(() => {
-        console.log(newCantBuyBeforeDate)
         apiFetch(`children/${childId}/wishlists`)
             .then((response) => response.json())
             .then((data) => {
